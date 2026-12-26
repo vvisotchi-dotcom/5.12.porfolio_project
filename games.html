@@ -1,1 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Игровой портал</title>
+    <style>
+        :root {
+            --bg-color: #fff5f8;
+            --card-bg: #ffffff;
+            --primary-pink: #f48fb1;
+            --primary-pink-hover: #ec407a;
+            --soft-pink: #fce4ec;
+            --text-dark: #4a2335;
+            --text-muted: #9e6b80;
+            --disabled-bg: #f3e5ea;
+            --disabled-text: #b58d9e;
+            --shadow: 0 10px 25px rgba(236, 64, 122, 0.12);
+            --shadow-hover: 0 15px 35px rgba(236, 64, 122, 0.2);
+        }
 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .game-card {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--soft-pink);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary-pink);
+        }
+
+        .game-icon {
+            width: 72px;
+            height: 72px;
+            background-color: var(--soft-pink);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .game-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .game-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            min-height: 24px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            margin-top: auto;
+        }
+
+        .btn-play {
+            background-color: var(--primary-pink);
+            color: #ffffff;
+        }
+
+        .btn-play:hover {
+            background-color: var(--primary-pink-hover);
+        }
+
+        .btn-play:active {
+            transform: scale(0.98);
+        }
+
+        .btn-soon {
+            background-color: var(--disabled-bg);
+            color: var(--disabled-text);
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Игровой зал</h1>
+        <p>Выберите игру и начните приключение</p>
+    </header>
+
+    <main class="games-grid">
+        <!-- Игра 1 -->
+        <article class="game-card">
+            <div class="game-icon">♞</div>
+            <h2 class="game-title">Игра 1: Ход коня</h2>
+            <p class="game-subtitle">Логическая головоломка</p>
+            <button class="btn btn-play" onclick="alert('Запуск игры «Ход коня»!')">Играть</button>
+        </article>
+
+        <!-- Игра 2 -->
+        <article class="game-card">
+            <div class="game-icon">🎀</div>
+            <h2 class="game-title">Игра 2</h2>
+            <p class="game-subtitle">В разработке</p>
+            <button class="btn btn-soon" disabled>Появится позже</button>
+        </article>
+
+        <!-- Игра 3 -->
+        <article class="game-card">
+            <div class="game-icon">✨</div>
+            <h2 class="game-title">Игра 3</h2>
+            <p class="game-subtitle">В разработке</p>
+            <button class="btn btn-soon" disabled>Появится позже</button>
+        </article>
+    </main>
+
+</body>
+</html>
